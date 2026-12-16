@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yordan Boev, software engineer and tech lead. Work, open source and research on computing with encrypted data.">
+  <meta name="referrer" content="no-referrer">
+  <title>Yordan Boev · Software engineer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfcfa; --ink: #162238; --muted: #526074;
+      --rule: #d6dde4; --blue: #125ac3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #101621; --ink: #edf2fb; --muted: #abb9cb; --rule: #354156; --blue: #85baff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: auto; max-width: 65rem; padding: 0 clamp(1.25rem, 5vw, 4rem); background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .21em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    header { display: grid; grid-template-columns: 1fr 24%; gap: .75rem 2rem; align-items: center; padding: clamp(2rem, 5vw, 3.75rem) 0; }
+    header img { grid-area: 1 / 2 / 4; width: 100%; height: auto; border-radius: 50% / 46%; }
+    h1, h2, p, figure, dl, dd { margin: 0; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.04em; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4.65rem); }
+    h2 { font-size: 1.8rem; margin-bottom: 1.15rem; }
+    p { text-wrap: pretty; }
+    header p { max-width: 32rem; font-size: 1.15rem; }
+    header a { justify-self: start; font-weight: 600; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8rem; border-block: 1px solid var(--rule); padding: 2rem 0; }
+    dt { font-weight: 600; }
+    dd, figcaption, footer { color: var(--muted); font-size: .94rem; }
+    dd + dt { margin-top: 1rem; }
+    figure { margin-top: 1rem; }
+    figure img { display: block; width: 100%; height: auto; border-radius: .7rem; }
+    figcaption { margin-top: .5rem; font-size: .82rem; }
+    .links, footer { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }
+    .links, .patents { margin-top: 1rem; }
+    footer { padding: 1.3rem 0 2rem; }
+    @media (max-width: 45rem) {
+      header { grid-template-columns: 1fr 24%; gap: 1rem .5rem; }
+      header img { grid-row: 1; }
+      header p, header a { grid-column: 1 / -1; }
+      header p { font-size: 1.05rem; }
+      main { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hi, I’m Yordan Boev.</h1>
+    <img src="portrait.jpg" width="520" height="572" alt="Yordan Boev">
+    <p>Glad you found your way here. I’m a software engineer. If you’re building something interesting or just want to talk shop, I’d love to connect.</p>
+    <a href="https://github.com/boev">Find me on GitHub ↗</a>
+  </header>
+  <main>
+    <section>
+      <h2>Work &amp; studies</h2>
+      <dl>
+        <dt>Senior backend engineer &amp; tech lead</dt>
+        <dd>Java, Kotlin, Spring Boot and Quarkus</dd>
+        <dt>2018–2019 · SAP Security Research</dt>
+        <dd>Private decision trees and homomorphic encryption</dd>
+        <dt>2015–2018 · SAP</dt>
+        <dd>Java services and build tools</dd>
+        <dt>2012–2014 · Software developer</dt>
+        <dd>Jenkins plugins and build automation</dd>
+        <dt>MSc &amp; BSc in Informatics</dt>
+        <dd>Master’s thesis: 1.0, the highest grade. SAP recognized me as a top 10% student performer.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Research</h2>
+      <p>Can a computer make a decision about your data without seeing it? That question led me to two papers I co-authored.</p>
+      <figure>
+        <img src="rsa.svg" width="660" height="230" alt="Textbook RSA: the letter A, encoded as 65, encrypts to 2790 with the public key. The private key recovers 65.">
+        <figcaption>Textbook RSA · A tiny example of encryption and decryption.</figcaption>
+      </figure>
+      <div class="links">
+        <a href="https://arxiv.org/abs/1909.08362">Private decision trees</a>
+        <a href="https://arxiv.org/abs/1909.08347">Private ranking</a>
+      </div>
+      <p class="patents">US patents · Co-inventor<br>
+        <a href="https://patents.google.com/patent/US11750362B2/en">11750362</a>,
+        <a href="https://patents.google.com/patent/US12069156B2/en">12069156</a> and
+        <a href="https://patents.google.com/patent/US12106227B2/en">12106227</a>
+      </p>
+    </section>
+  </main>
+  <footer>Open source
+    <a href="https://github.com/bytecodealliance/endive/pull/205">Endive</a>
+    <a href="https://github.com/homenc/HElib/pull/287">HElib</a>
+    <a href="https://plugins.jenkins.io/periodic-reincarnation/">Jenkins</a>
+  </footer>
+</body>
+</html>
