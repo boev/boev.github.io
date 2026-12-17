@@ -68,7 +68,8 @@
     section { margin-top: 2rem; }
     .timeline { list-style: none; }
     .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; }
-    .timeline li + li { margin-top: .9rem; }
+    .timeline li + li { margin-top: 1.35rem; }
+    .timeline .role { display: block; margin-top: .15rem; font-weight: 500; }
     .year, .venue { color: var(--accent); font: 600 .85rem/1.5 ui-monospace, monospace; }
     .timeline p, .publication p { margin-top: .2rem; }
     .degrees { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; margin-top: .25rem; list-style: none; }
@@ -157,23 +158,36 @@
       <h2>Experience</h2>
       <ol class="timeline">
         <li>
-          <span class="year">From 2019</span>
+          <span class="year">2019–2026</span>
           <div>
-            <h3>Senior backend engineer &amp; tech&nbsp;lead</h3>
-            <p>At my former employer, I designed the backend architecture for Porsche’s EV charging software and led a team that grew from six developers to more than ten. I helped implement Plug&nbsp;&amp;&nbsp;Charge using X.509 certificates and mutual TLS. We operated the production services on AWS.</p>
+            <h3>valantic</h3>
+            <span class="role">Senior Software Developer &amp; Technical Lead</span>
+            <p>I designed the backend for Porsche’s EV charging software and led a team that grew from six to over ten developers. I helped implement Plug&nbsp;&amp;&nbsp;Charge with X.509 certificates and mutual TLS. We ran the production services on AWS.</p>
           </div>
         </li>
         <li>
           <span class="year">2018–2019</span>
-          <div><h3>SAP Security Research</h3><p><a href="#thesis">Master’s thesis</a> on private decision trees. SAP recognized me as a top 10% student performer.</p></div>
+          <div>
+            <h3>SAP</h3>
+            <span class="role">Security Research Engineer</span>
+            <p>For my <a href="#thesis">master’s thesis</a>, I researched how to evaluate decision trees on encrypted data. SAP recognized me as a top 10% student performer.</p>
+          </div>
         </li>
         <li>
           <span class="year">2015–2018</span>
-          <div><h3>Software development at SAP</h3><p>Part-time work on Java services and builds with Maven and Jenkins.</p></div>
+          <div>
+            <h3>SAP</h3>
+            <span class="role">Software Engineer · Part-time</span>
+            <p>I built Java microservices and automated builds with Maven and Jenkins.</p>
+          </div>
         </li>
         <li>
           <span class="year">2012–2014</span>
-          <div><h3>Part-time software developer</h3><p>Build automation and Jenkins plugin development.</p></div>
+          <div>
+            <h3>1&amp;1</h3>
+            <span class="role">Software Developer · Working student</span>
+            <p>I developed and maintained open-source Jenkins plugins for build automation.</p>
+          </div>
         </li>
       </ol>
     </section>
