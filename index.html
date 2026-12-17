@@ -15,6 +15,7 @@
     }
     * { box-sizing: border-box; }
     html {
+      container: page / inline-size;
       scroll-padding-top: 1.5rem;
       background: radial-gradient(ellipse 52rem 32rem at 24% 0, #102133, transparent) var(--paper);
     }
@@ -33,11 +34,17 @@
     }
     h2::after { content: ''; height: 1px; background: var(--line); flex: 1; }
     h3 { font-size: 1.1rem; font-weight: 650; letter-spacing: -.018em; }
-    p, .projects li { text-wrap: pretty; }
+    p, .projects li { max-width: 60ch; text-wrap: pretty; }
     .intro p, .meta, .publication p, .projects li, .timeline li + li p, .school { text-wrap: balance; }
     a { color: var(--accent); text-decoration: underline #517f9e 1px; text-underline-offset: .22em; }
     a:hover { color: #d8f1ff; text-decoration-color: currentColor; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .skip {
+      position: fixed; top: 1rem; left: 1rem; z-index: 1;
+      padding: .6rem 1rem; background: var(--wash); border-radius: .55rem;
+      transform: translateY(calc(-100% - 2rem));
+    }
+    .skip:focus { transform: none; }
     header { position: sticky; top: 2rem; align-self: start; }
     header img {
       display: block; width: 12.5rem; height: auto; margin-bottom: .8rem;
@@ -58,7 +65,7 @@
     nav a { padding: .36rem 0 .36rem 1rem; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); }
     nav a:is(:hover, :focus-visible) { color: var(--accent); border-color: currentColor; }
     .links { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; font-weight: 600; }
-    .intro p { font-size: 1.1rem; color: var(--muted); max-width: 39em; }
+    .intro p { font-size: 1.1rem; color: var(--muted); }
     section { margin-top: 2rem; }
     .timeline { list-style: none; }
     .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; }
@@ -72,7 +79,7 @@
     .thesis p, .patents p { margin-top: .25rem; }
     .publication + .publication, .patents { margin-top: 1rem; }
     .publication h3 { margin-top: .12rem; }
-    .publication .links { margin-top: .3rem; }
+    #publications a { display: inline-flex; align-items: center; min-height: 44px; }
     .projects { list-style: none; }
     .projects li { padding: .4rem 0; }
     .projects li:first-child { padding-top: 0; }
@@ -84,7 +91,7 @@
       color: var(--muted); font-size: .94rem;
     }
     @media (max-height: 40rem) { header { position: static; } }
-    @media (max-width: 52rem) {
+    @container page (width <= 52rem) {
       body { display: block; max-width: 46rem; padding: 1rem max(1rem, 4%); container-type: inline-size; }
       header { position: static; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: .85rem; align-items: center; }
       header img { width: 100%; margin: 0; grid-row: 1 / 4; }
@@ -94,15 +101,15 @@
       .intro p { font-size: 1rem; }
       section { margin-top: 1.6rem; }
     }
-    @media (max-width: 36rem) {
+    @container page (width <= 36rem) {
       .timeline li { grid-template-columns: 1fr; gap: .15rem; }
       .degrees { font-size: .94rem; }
     }
-    @media (max-width: 27rem) {
+    @container page (width <= 27rem) {
       nav { justify-content: space-between; gap: 0 .5rem; font-size: .875rem; }
       nav a { padding-block: .55rem; }
     }
-    @media (max-width: 23rem) {
+    @container page (width <= 23rem) {
       nav { display: grid; grid-template-columns: repeat(2, 1fr); }
     }
     @media (pointer: coarse) {
@@ -122,14 +129,15 @@
       }
       body { display: block; padding: 0; }
       header { position: static; }
-      nav, footer { display: none; }
+      .skip, nav, footer { display: none; }
       article, .timeline li { break-inside: avoid; }
     }
   </style>
 </head>
 <body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <header>
-    <img src="portrait.jpg" width="480" height="640" alt="">
+    <img src="portrait.jpg" width="480" height="640" fetchpriority="high" alt="">
     <strong>Yordan Boev</strong>
     <p><span>Software engineer</span> <span>&amp; tech lead</span></p>
     <div class="links"><a href="https://github.com/boev">GitHub <span aria-hidden="true">↗</span></a></div>
@@ -140,7 +148,7 @@
       <a href="#open-source">Open source</a>
     </nav>
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     <div class="intro">
       <h1>Hi, I’m <span>Yordan.</span></h1>
       <p>Glad you’re here. I’ve built EV charging software and studied computing on encrypted data. Curious about either? I’d love to connect.</p>
@@ -152,7 +160,7 @@
           <span class="year">From 2019</span>
           <div>
             <h3>Senior backend engineer &amp; tech&nbsp;lead</h3>
-            <p>At my former employer, I designed the backend architecture for Porsche’s EV charging software and led a team that grew from six developers to more than ten. I helped implement Plug &amp; Charge using X.509 certificates and mutual TLS. We operated the production services on AWS.</p>
+            <p>At my former employer, I designed the backend architecture for Porsche’s EV charging software and led a team that grew from six developers to more than ten. I helped implement Plug&nbsp;&amp;&nbsp;Charge using X.509 certificates and mutual TLS. We operated the production services on AWS.</p>
           </div>
         </li>
         <li>
@@ -175,13 +183,13 @@
         <a href="https://www.kit.edu/english/">Karlsruhe Institute of Technology&nbsp;(KIT)</a>
         <ol class="degrees">
           <li><span class="year">2019</span> MSc in Informatics</li>
-          <li><span class="year">2017</span> BSc in Informatics</li>
+          <li><span class="year">2016</span> BSc in Informatics</li>
         </ol>
       </div>
       <article class="thesis" id="thesis">
         <h3>Private decision tree evaluation</h3>
         <p class="meta">Master’s thesis · 1.0 (highest grade)</p>
-        <p>Could a lender check your eligibility without seeing your finances? I studied how fully homomorphic encryption lets a lender evaluate encrypted data while keeping its rules private. You decrypt the result.</p>
+        <p>I applied fully homomorphic encryption based on Ring&#8209;LWE to decision trees. I’ve contributed to HElib and used Microsoft SEAL and TFHE.</p>
       </article>
     </section>
     <section id="publications">
