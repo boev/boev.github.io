@@ -25,7 +25,7 @@
       display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem);
     }
     h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
-    h1, h2, h3 { line-height: 1.18; text-wrap: balance; }
+    h1, h2, h3 { line-height: 1.18; }
     h1 { font-size: clamp(2.15rem, 4.1vw, 3.4rem); letter-spacing: -.055em; margin-bottom: .45rem; }
     h1 span { color: var(--accent); }
     h2 {
@@ -34,8 +34,6 @@
     }
     h2::after { content: ''; height: 1px; background: var(--line); flex: 1; }
     h3 { font-size: 1.1rem; font-weight: 650; letter-spacing: -.018em; }
-    p, .projects li { max-width: 60ch; text-wrap: pretty; }
-    .intro p, .meta, .publication p, .projects li, .timeline li + li p, .school { text-wrap: balance; }
     a { color: var(--accent); text-decoration: underline #517f9e 1px; text-underline-offset: .22em; }
     a:hover { color: #d8f1ff; text-decoration-color: currentColor; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -66,7 +64,6 @@
     nav a:is(:hover, :focus-visible) { color: var(--accent); border-color: currentColor; }
     .links { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; font-weight: 600; }
     .intro p { font-size: 1.1rem; color: var(--muted); }
-    .intro p + p { margin-top: .6rem; }
     section { margin-top: 2rem; }
     .timeline { list-style: none; }
     .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; }
@@ -152,8 +149,7 @@
   <main id="main" tabindex="-1">
     <div class="intro">
       <h1>Hi, I’m <span>Yordan.</span></h1>
-      <p>Glad you’re here. I build production systems and work in cybersecurity. I use trunk-based CI/CD to keep branches short-lived and deployments small and uneventful.</p>
-      <p>Since 2017, I’ve worked on cryptography, including quantum-resistant algorithms.</p>
+      <p>Glad you’re here. I build production systems and work in cybersecurity. I use trunk-based CI/CD to keep branches short-lived and deployments small and uneventful. Since 2017, I’ve worked on cryptography, including quantum-resistant algorithms.</p>
     </div>
     <section id="experience">
       <h2>Experience</h2>
