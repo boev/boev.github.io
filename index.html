@@ -35,8 +35,8 @@
     h2::after { content: ''; height: 1px; background: var(--line); flex: 1; }
     h3 { font-size: 1.1rem; font-weight: 650; letter-spacing: -.018em; }
     a { color: var(--accent); text-decoration: underline #517f9e 1px; text-underline-offset: .22em; }
-    a:hover { color: #d8f1ff; text-decoration-color: currentColor; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    a:hover, button:hover { color: #d8f1ff; text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .skip {
       position: fixed; top: 1rem; left: 1rem; z-index: 1;
       padding: .6rem 1rem; background: var(--wash); border-radius: .55rem;
@@ -52,12 +52,20 @@
     nav, .links, .meta { font-size: .94rem; }
     header p { font-size: .875rem; line-height: 1.4; }
     header p span { display: inline-block; }
-    header .links { margin-top: .75rem; }
-    header a[href^="https"] {
-      display: inline-flex; gap: .75rem; align-items: center; padding: .35rem .8rem;
+    header .links { margin-top: .75rem; gap: .45rem; }
+    button { font: inherit; color: var(--accent); cursor: pointer; }
+    header .links a, header .links button:not([hidden]) {
+      display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; padding: .35rem .65rem;
       border: 1px solid #365674; border-radius: .55rem; background: var(--wash); text-decoration: none;
     }
-    header a[href^="https"]:hover { border-color: var(--accent); }
+    header .links :is(a, button):hover, header .links button[aria-expanded="true"] { border-color: var(--accent); }
+    #contact {
+      grid-column: 1 / -1; margin-top: .5rem; font-size: .94rem;
+      overflow-wrap: anywhere;
+    }
+    #contact:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
+    #contact a { display: flex; align-items: center; min-height: 44px; }
+    #contact button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; }
     header p, .meta, .timeline p, .publication p { color: var(--muted); }
     nav { display: flex; flex-direction: column; align-items: start; margin-top: 1rem; border-left: 1px solid var(--line); }
     nav a { padding: .36rem 0 .36rem 1rem; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); }
@@ -129,7 +137,7 @@
       }
       body { display: block; padding: 0; }
       header { position: static; }
-      .skip, nav, footer { display: none; }
+      .skip, nav, footer, button { display: none !important; }
       article, .timeline li { break-inside: avoid; }
     }
   </style>
@@ -140,7 +148,42 @@
     <img src="portrait.jpg" width="480" height="640" fetchpriority="high" alt="">
     <strong>Yordan Boev</strong>
     <p><span>Software engineer</span> <span>&amp; tech lead</span></p>
-    <div class="links"><a href="https://github.com/boev">GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="links">
+      <a href="https://github.com/boev">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="email" type="button" aria-expanded="false" aria-controls="contact" hidden>Email me</button>
+    </div>
+    <div id="contact">
+      <a id="address">iordan &#100;&#111;&#116; boev &#97;&#116; gmail &#100;&#111;&#116; com</a>
+      <button id="copy" type="button" aria-live="polite" hidden>Copy email</button>
+    </div>
+    <script>
+      const email = document.getElementById('email');
+      const contact = document.getElementById('contact');
+      const address = document.getElementById('address');
+      const copy = document.getElementById('copy');
+      contact.hidden = true;
+      email.hidden = false;
+      email.addEventListener('click', () => {
+        contact.hidden = !contact.hidden;
+        email.setAttribute('aria-expanded', String(!contact.hidden));
+        if (contact.hidden) return;
+        if (!address.hasAttribute('href')) {
+          address.textContent = address.textContent.replaceAll(' dot ', '.').replace(' at ', '@');
+          address.href = 'mailto:' + address.textContent;
+        }
+        copy.hidden = !navigator.clipboard?.writeText;
+        copy.textContent = 'Copy email';
+      });
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(address.textContent);
+          copy.textContent = 'Copied';
+        } catch {
+          window.getSelection().selectAllChildren(address);
+          copy.textContent = 'Copy failed';
+        }
+      });
+    </script>
     <nav aria-label="On this page">
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
