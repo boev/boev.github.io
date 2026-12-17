@@ -5,59 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yordan Boev, software engineer and tech lead. Electric vehicle charging, applied cryptography, open source and publications.">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#080b10">
   <title>Yordan Boev · Software engineer</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --paper: #fcfbf7; --ink: #172633; --muted: #52616a; --line: #d6dcd8;
-      --accent: #006858; --wash: #e8f2ed;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --paper: #10191e; --ink: #f1f3eb; --muted: #afbec2; --line: #34454a; --accent: #7dddc5; --wash: #172f30; }
+      color-scheme: dark;
+      --paper: #080b10; --ink: #f2f6fc; --muted: #b6c3d4; --line: #253243;
+      --accent: #83d2ff; --wash: #101e2c;
     }
     * { box-sizing: border-box; }
-    html { scroll-padding-top: 2rem; }
+    html {
+      scroll-padding-top: 1.5rem;
+      background: radial-gradient(ellipse 52rem 32rem at 24% 0, #102133, transparent) var(--paper);
+    }
     body {
       margin: auto; max-width: 76rem; padding: 2rem 4%;
-      background: var(--paper); color: var(--ink); font: 1rem/1.48 system-ui, sans-serif;
+      color: var(--ink); font: 1rem/1.5 system-ui, sans-serif;
       display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem);
     }
     h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
     h1, h2, h3 { line-height: 1.18; text-wrap: balance; }
-    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; }
-    h1 { font-size: clamp(2.3rem, 4vw, 3.4rem); margin-bottom: .4rem; }
-    h2 { font-size: clamp(1.7rem, 2.6vw, 2.15rem); margin-bottom: .85rem; }
-    h3 { font-size: 1.12rem; font-weight: 650; }
+    h1 { font-size: clamp(2.15rem, 4.1vw, 3.4rem); letter-spacing: -.055em; margin-bottom: .45rem; }
+    h1 span { color: var(--accent); }
+    h2 {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+      font-size: clamp(1.4rem, 2vw, 1.65rem); letter-spacing: -.035em;
+    }
+    h2::after { content: ''; height: 1px; background: var(--line); flex: 1; }
+    h3 { font-size: 1.1rem; font-weight: 650; letter-spacing: -.018em; }
     p, .projects li { text-wrap: pretty; }
     .intro p, .meta, .publication p, .projects li, .timeline li + li p, .school { text-wrap: balance; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
-    a:hover { text-decoration-thickness: 2px; }
+    a { color: var(--accent); text-decoration: underline #517f9e 1px; text-underline-offset: .22em; }
+    a:hover { color: #d8f1ff; text-decoration-color: currentColor; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     header { position: sticky; top: 2rem; align-self: start; }
-    header img { display: block; width: 12rem; height: auto; border-radius: 1rem; margin-bottom: .8rem; }
-    header strong { display: block; font-size: 1.2rem; letter-spacing: -.025em; }
+    header img {
+      display: block; width: 12.5rem; height: auto; margin-bottom: .8rem;
+      border-radius: 1rem; outline: 1px solid #ffffff26; outline-offset: -1px;
+    }
+    header strong { display: block; font-size: 1.35rem; letter-spacing: -.035em; }
     nav, .links, .meta { font-size: .94rem; }
     header p { font-size: .875rem; line-height: 1.4; }
     header p span { display: inline-block; }
-    header .links { margin-top: .55rem; }
+    header .links { margin-top: .75rem; }
+    header a[href^="https"] {
+      display: inline-flex; gap: .75rem; align-items: center; padding: .35rem .8rem;
+      border: 1px solid #365674; border-radius: .55rem; background: var(--wash); text-decoration: none;
+    }
+    header a[href^="https"]:hover { border-color: var(--accent); }
     header p, .meta, .timeline p, .publication p { color: var(--muted); }
     nav { display: flex; flex-direction: column; align-items: start; margin-top: 1rem; border-left: 1px solid var(--line); }
     nav a { padding: .36rem 0 .36rem 1rem; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); }
     nav a:is(:hover, :focus-visible) { color: var(--accent); border-color: currentColor; }
     .links { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; font-weight: 600; }
-    .intro p { font: 1.22rem/1.4 Georgia, 'Times New Roman', serif; max-width: 38em; }
-    section, footer { padding-top: 1.1rem; margin-top: 1.45rem; border-top: 1px solid var(--line); }
+    .intro p { font-size: 1.1rem; color: var(--muted); max-width: 39em; }
+    section { margin-top: 2rem; }
     .timeline { list-style: none; }
     .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; }
     .timeline li + li { margin-top: .9rem; }
     .year, .venue { color: var(--accent); font: 600 .85rem/1.5 ui-monospace, monospace; }
     .timeline p, .publication p { margin-top: .2rem; }
-    .feature { margin-top: .65rem; padding: .8rem 1rem; background: var(--wash); border-radius: .65rem; }
-    .feature h4 { margin: 0; font: 1.3rem/1.2 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; }
-    .feature p { color: var(--ink); margin-top: .35rem; }
     .degrees { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; margin-top: .25rem; list-style: none; }
     .school a { font-weight: 650; }
-    .thesis { margin-top: .9rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+    .thesis { margin-top: .9rem; border-left: 2px solid var(--accent); padding-left: .9rem; }
+    .thesis p, .patents p, .projects, .degrees { color: var(--muted); }
     .thesis p, .patents p { margin-top: .25rem; }
     .publication + .publication, .patents { margin-top: 1rem; }
     .publication h3 { margin-top: .12rem; }
@@ -67,17 +78,21 @@
     .projects li:first-child { padding-top: 0; }
     .projects li + li { border-top: 1px solid var(--line); }
     .projects a { font-weight: 650; margin-right: .4em; }
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .94rem; }
+    footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+      margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: .94rem;
+    }
     @media (max-height: 40rem) { header { position: static; } }
     @media (max-width: 52rem) {
-      body { display: block; max-width: 46rem; padding: 1rem max(1rem, 4%); }
+      body { display: block; max-width: 46rem; padding: 1rem max(1rem, 4%); container-type: inline-size; }
       header { position: static; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: .85rem; align-items: center; }
       header img { width: 100%; margin: 0; grid-row: 1 / 4; }
       header .links { margin: 0; }
       nav { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: .2rem 1.1rem; border: 0; margin: .6rem 0 .85rem; }
       nav a { margin: 0; padding: .35rem 0; border: 0; color: var(--accent); text-decoration: underline; }
-      .intro p { font-size: 1.12rem; }
-      section { margin-top: 1.15rem; padding-top: 1rem; }
+      .intro p { font-size: 1rem; }
+      section { margin-top: 1.6rem; }
     }
     @media (max-width: 36rem) {
       .timeline li { grid-template-columns: 1fr; gap: .15rem; }
@@ -89,6 +104,26 @@
     }
     @media (max-width: 23rem) {
       nav { display: grid; grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (pointer: coarse) {
+      header a { min-height: 44px; display: flex; align-items: center; }
+    }
+    @container (width < 17rem) {
+      header, main { overflow-wrap: anywhere; }
+      header, nav { display: block; }
+      header img { width: 4.5rem; margin-bottom: .5rem; }
+      header .links { margin-top: .5rem; }
+      nav a { display: flex; align-items: center; }
+    }
+    @media print {
+      :root {
+        color-scheme: light; background: white;
+        --ink: #101820; --muted: #334455; --accent: #095282; --line: #bac6cf; --wash: white;
+      }
+      body { display: block; padding: 0; }
+      header { position: static; }
+      nav, footer { display: none; }
+      article, .timeline li { break-inside: avoid; }
     }
   </style>
 </head>
@@ -107,7 +142,7 @@
   </header>
   <main>
     <div class="intro">
-      <h1>Hi, I’m Yordan.</h1>
+      <h1>Hi, I’m <span>Yordan.</span></h1>
       <p>Glad you’re here. I’ve built EV charging software and studied computing on encrypted data. Curious about either? I’d love to connect.</p>
     </div>
     <section id="experience">
@@ -117,11 +152,7 @@
           <span class="year">From 2019</span>
           <div>
             <h3>Senior backend engineer &amp; tech&nbsp;lead</h3>
-            <p>Porsche contracted my former employer to build EV charging software. I designed the architecture and led a team of six developers that grew to more than ten. We ran the production services on AWS.</p>
-            <article class="feature">
-              <h4>Plug &amp; Charge</h4>
-              <p>At an early session in Germany, I watched a car authenticate itself with an X.509 certificate. We used mutual TLS to secure communications, matched the car to the driver’s contract and turned meter readings into a bill.</p>
-            </article>
+            <p>At my former employer, I designed the backend architecture for Porsche’s EV charging software and led a team that grew from six developers to more than ten. I helped implement Plug &amp; Charge using X.509 certificates and mutual TLS. We operated the production services on AWS.</p>
           </div>
         </li>
         <li>
